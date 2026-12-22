@@ -8,11 +8,23 @@ An agent skill that takes a website from idea to a live address: planning, desig
 
 ## Install
 
+**macOS and Linux**
+
 ```sh
 git clone https://github.com/mertcanoncul0/design-to-deploy.git
 cd design-to-deploy
 ./install.sh
 ```
+
+**Windows**, in PowerShell
+
+```powershell
+git clone https://github.com/mertcanoncul0/design-to-deploy.git
+cd design-to-deploy
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Administrator rights are not needed. Keep the folder where it is, because the agents read it from there.
 
 This links the folder into `~/.claude/skills`, `~/.codex/skills` and `~/.gemini/config/skills`. Start a new session afterwards. Run `git pull` to update all of them. For another agent, link or copy the folder into its skills directory.
 
@@ -52,7 +64,7 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `scripts/audit.mjs` | Checks titles, links, anchors, structured data, 404 and redirects |
 | `scripts/layout.mjs` | Checks overflow and layout shift at four widths and takes screenshots |
 | `assets/astro-cloudflare/` | Starter configuration for Astro and Cloudflare Workers |
-| `install.sh` | Links the skill into Claude Code, Codex and Antigravity |
+| `install.sh`, `install.ps1` | Link the skill into Claude Code, Codex and Antigravity |
 
 Sites can be in any language. To support another one in more detail, add a file like `references/turkish.md` and mention it in `SKILL.md`.
 

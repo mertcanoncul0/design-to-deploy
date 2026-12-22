@@ -1,0 +1,57 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unix:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install twice, then refuse to replace a foreign folder
+        run: |
+          ./install.sh
+          ./install.sh
+          for d in .claude/skills .codex/skills .gemini/config/skills; do
+            test -f "$HOME/$d/design-to-deploy/SKILL.md"
+          done
+          rm "$HOME/.codex/skills/design-to-deploy"
+          mkdir "$HOME/.codex/skills/design-to-deploy"
+          if ./install.sh; then exit 1; fi
+      - run: node --check scripts/audit.mjs && node --check scripts/layout.mjs
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install twice, then refuse to replace a foreign folder
+        shell: pwsh
+        run: |
+          $run = { & ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File .\install.ps1; $LASTEXITCODE }
+          foreach ($i in 1, 2) {
+            $out = & $run
+            $out
+            if ($out[-1] -ne 0) { throw "install $i failed" }
+          }
+          foreach ($d in ".claude\skills", ".codex\skills", ".gemini\config\skills") {
+            if (-not (Test-Path "$env:USERPROFILE\$d\design-to-deploy\SKILL.md")) { throw "missing in $d" }
+          }
+          $foreign = "$env:USERPROFILE\.codex\skills\design-to-deploy"
+          [IO.Directory]::Delete($foreign)
+          New-Item -ItemType Directory $foreign | Out-Null
+          $out = & $run
+          $out
+          if ($out[-1] -ne 1) { throw "a foreign folder was not reported" }
+          if (-not (Test-Path .\SKILL.md)) { throw "source was damaged" }
+          exit 0
+      - name: Run the audit on Windows
+        shell: pwsh
+        run: |
+          node --check scripts/layout.mjs
+          node scripts/audit.mjs
+          if ($LASTEXITCODE -ne 2) { throw "audit did not start" }
+          exit 0
