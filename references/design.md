@@ -32,6 +32,7 @@ Avoid the default look: purple gradients, glass cards, a row of three rounded fe
 - Use one spacing scale. Related things sit closer together than unrelated things.
 - **Columns side by side need similar lengths.** A two-row list next to a four-row list leaves a hole. Balance the content, change the order, or stack them.
 - Do not leave a single word alone on the last line of a heading or intro. Use `text-wrap: balance` for headings and `pretty` for paragraphs, and shorten the text.
+- If you offer a dark theme, design it as its own scene: choose its colours, swap the main illustration, and check contrast in both themes.
 - In tables, put the unit in the column heading and drop words that repeat in every row. Narrow screens then keep one line per row.
 - Touch targets at least 44 px.
 - With `repeat(auto-fit, …)`, check wide screens for empty tracks. A fixed column count is often safer.
@@ -49,3 +50,7 @@ Use images that belong to the idea. Give every image its real size to prevent la
 ## Review
 
 Take screenshots and look at them as a visitor would: alignment, holes, orphans, crowded type, things that compete for attention. Fix what you see before showing it. Show the user the page in a browser, ask about the direction, and apply their taste even when it differs from yours.
+
+## When the user rejects a design
+
+Do not repaint the same layout. Write down their exact words, name what felt wrong, and start from a different idea. If other models or agents are available and the user agrees, give two of them the same written brief, the same verified facts and separate folders. Test both results the same way, show them side by side, and recommend one with reasons. The user picks.

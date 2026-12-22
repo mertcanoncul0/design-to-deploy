@@ -43,3 +43,10 @@ Chromium is not Safari. Say so, and ask the user to open the site on their own p
 ## Git
 
 Commit in small, working steps with messages that say what changed for the visitor. Pin the Node version in a file so the host builds with the same one. Ignore build output, tool caches and `.env*`.
+
+## Small traps
+
+- Astro can drop the space after an inline tag when the text continues on the next line. Write `{" "}` there, and search the built HTML for a closing `</a>` or `</strong>` followed directly by a letter.
+- Run axe-core on every built page in both light and dark themes. Add it to the browser test, not to a one-off check.
+- Georgia is missing on many Android phones. Gelasio has the same letter widths, so `local("Georgia Bold")` followed by a self-hosted Gelasio file keeps the layout steady and costs nothing where Georgia exists.
+- Checklists and theme choices may be kept in the visitor's own browser. Say so on the privacy page and offer a way to clear them.
