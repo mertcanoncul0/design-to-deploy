@@ -18,6 +18,7 @@ Avoid the default look: purple gradients, glass cards, a row of three rounded fe
 - Large headings can take slightly tighter letter spacing. Beyond about -0.03em, letters start to touch.
 - Use one family for all headings of the same kind. Mixing them inside one section looks like a mistake.
 - Self-host fonts and use `font-display: swap`.
+- Give each web font a local fallback of the same size: an `@font-face` with `src: local("Arial")` plus `size-adjust`, `ascent-override` and `descent-override`. Measure the values in the browser. Otherwise a line can wrap differently before the font loads and the page jumps, most often at 320 px.
 
 ## Colour
 

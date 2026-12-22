@@ -21,6 +21,7 @@ Length is whatever the question needs. Padding makes a page worse.
 
 - Use primary sources: the law, the statistics office, the institution itself. A news site is a pointer to a source, not a source.
 - Check a calculated date or figure in two ways. For example, recalculate it and compare it with a published list.
+- For published statistics, try to rebuild the figure from the official raw series. If your result matches after rounding, a copying error is unlikely.
 - When two sources disagree, or the official one cannot be opened, tell the user exactly which fact is unconfirmed and how they can check it in one step.
 - Tell the user which passages rely on general knowledge, so they know what to read closely. Religious, legal, medical and financial text always belongs here.
 - Do not invent quotes, reviews, statistics, authors or experience.
