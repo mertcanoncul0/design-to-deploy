@@ -56,7 +56,7 @@ Send the user the settings and the Search Console steps together, in this order,
 
 1. **SSL/TLS → Edge Certificates → Always Use HTTPS**: on. Without it, http serves a second copy.
 2. Same page, **Minimum TLS Version**: 1.2.
-3. `www`: in **DNS**, add a proxied `CNAME` from `www` to the root domain. Then **Rules → Redirect Rules**, template "Redirect from WWW to root", status 301, keep the query string. Until the rule is live, `www` shows error 522.
+3. `www`: in **DNS**, add a proxied `CNAME` from `www` to the root domain. Then **Rules → Redirect Rules**, template "Redirect from WWW to root", status 301, keep the query string. Until the rule is live, `www` shows error 522. For about a minute after that, some requests redirect and others still fail, so test it several times before you call it broken.
 
 ## Verify the live site
 
@@ -83,4 +83,4 @@ A new version reaches Cloudflare's servers one by one. For about a minute, a new
 3. In URL Inspection, run the live test for the home page. This proves that Google itself can reach the site, which a request with a Googlebot name does not.
 4. Request indexing for the home page and a few priority pages. There is a daily limit, and the sitemap covers the rest.
 
-"Couldn't fetch" right after submission is common on a new site. Check that the sitemap opens and that the live test passes, then wait two or three days before changing anything.
+"Couldn't fetch" or "0 discovered pages" right after submission is common on a new site. Check that the sitemap opens and that the live test passes, then wait two or three days before changing anything.

@@ -14,6 +14,10 @@ Keep one file in the project, such as `HANDOFF.md`, that lets someone continue w
 
 Update it when something changes, not at the end.
 
+## Lock a finished version
+
+When the user calls the site finished, run the full check on the live address, then tag that commit, for example `v1.0`, and push the tag. Protect `main` against deletion and force pushes if the GitHub plan allows it. Write in the handoff note that nothing changes without a clear request, and list the few planned updates that are still expected.
+
 ## Routine
 
 | When | What |
