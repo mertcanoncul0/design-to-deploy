@@ -265,6 +265,13 @@ if (live) {
   const home = await get(base + "/");
   for (const h of ["x-content-type-options", "referrer-policy"])
     if (!home.headers.get(h)) warnings.push(`header missing: ${h}`);
+  // A new version reaches the servers one by one. A 404 given in those seconds must not stay in browsers.
+  const file = [...tags(home.body, "script").map((t) => t.src), ...tags(home.body, "link").map((t) => t.href)].find((u) => /^\/[^/].*\.(m?js|css)$/.test(u || ""));
+  if (file) {
+    const gone = await get(base + file.replace(/[^/]+$/, `missing-${Date.now()}.js`));
+    const age = Number(/max-age=(\d+)/.exec(gone.headers.get("cache-control") || "")?.[1] || 0);
+    if (gone.status === 404 && age > 3600) errors.push(`browsers keep a missing script or style as missing for ${age} seconds. Remove the long Cache-Control rule`);
+  }
   const oldTls = await new Promise((done) => {
     const s = tls.connect(
       { host, port: 443, servername: host, minVersion: "TLSv1", maxVersion: "TLSv1.1", ciphers: "DEFAULT@SECLEVEL=0", timeout: 8000 },

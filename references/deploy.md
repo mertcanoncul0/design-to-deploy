@@ -46,6 +46,12 @@ Turning off `workers_dev` matters. The test address contains the account's own s
 
 Run `scripts/check.mjs https://domain`. Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
 
+A new version reaches Cloudflare's servers one by one. For about a minute, a new page can ask for a script that the answering server does not have yet. Because of this:
+
+- Do not add a long `Cache-Control` rule for scripts and styles in `_headers`. The rule also applies to the 404 answer, and that visitor's browser would keep the script as missing for a year. The default rule is safe, and unchanged files are not downloaded again.
+- Wait until every page shows the new version, then open the key pages in a real browser and confirm that counters, calculators and menus work. A status of 200 does not show this.
+- If a 404 was already served with a long cache time, publish the files under a new address, for example with `build.assets` in Astro.
+
 ## Search Console, done by the user
 
 1. Add a **Domain** property and verify it with the TXT record in Cloudflare DNS.
