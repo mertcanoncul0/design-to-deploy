@@ -24,7 +24,7 @@ Whatever the browser recalculates on load, calculate the same way at build time.
 ## Dates, numbers and money
 
 - Name the time zone in the code. Test just before and after midnight, with the machine set to a different zone.
-- Test the last day of the data. What does the page show when nothing is left?
+- Test the day after each date and the last day of the data with `scripts/when.mjs`. What does the page show when nothing is left? A yearly event can continue with next year's date as soon as an official source has published it.
 - Use decimal-safe arithmetic for money and round in one place.
 - Accept the number format of the user's country, and ask again when an input is ambiguous.
 

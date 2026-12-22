@@ -36,7 +36,7 @@ Read a reference file only when you reach its stage.
 | 3. Content | [content.md](references/content.md) | Every fact has a source and every page is worth reading by itself |
 | 4. Build | [build.md](references/build.md) | Clean build, type check and tests pass, layout holds from 320 px |
 | 5. SEO | [seo.md](references/seo.md) | The audit has no errors and you have read every title and description |
-| 6. Deploy | [deploy.md](references/deploy.md) | The live domain passes the same audit |
+| 6. Deploy | [deploy.md](references/deploy.md) | The full review was done first and the live domain passes the same audit |
 | 7. Maintain | [maintain.md](references/maintain.md) | The next person or agent can continue from the notes |
 
 For a site in Turkish, also read [turkish.md](references/turkish.md) before writing any text.
@@ -57,6 +57,13 @@ It runs the build, types, tests, package vulnerabilities, a search for secrets, 
 - **FAILED**: fix it and run again.
 - **REVIEW**: read it, then fix it or tell the user why it is acceptable.
 - **NOT RUN**: this check did not pass. Make it run, or report it as not checked.
+
+**Before every deploy, do the full review** in [checks.md](references/checks.md): read every text, look at every page, and open the site on future dates.
+
+```sh
+# What will visitors read the day after a holiday, or next year?
+node <skill>/scripts/when.mjs http://localhost:4321 2027-01-02,2027-06-01 / /about
+```
 
 Use `scripts/audit.mjs` and `scripts/layout.mjs` alone for a quick look while working.
 

@@ -54,8 +54,26 @@ A change after the last check makes that check out of date. Even a colour or one
 - Open two sharing images and look at them.
 - Generated values in titles, such as a month or a rate, will change by themselves with the data.
 
+## Full review before every deploy
+
+Required before the first deploy and before every later one that touches content, data, design or code. A site that is already live gets the same review the first time you work on it. Passing scripts are the start of this review, not the end.
+
+1. **Run** `scripts/check.mjs` on the production build.
+2. **Read all of it.** Every page's text, title, description, error message, table and small print, in one go. Reading page by page over several days hides contradictions. Look for:
+   - filler: sentences that say nothing about this subject. The most visited pages must be the best ones, so check those first
+   - two ways of addressing the reader on one site
+   - facts, names and numbers that differ between pages
+   - instructions about how to use the page where the visitor wanted an answer
+3. **Move the clock.** Run `scripts/when.mjs` for tomorrow, the day after each important date, the last day of the data and the first day of the next year. A page that answers "how long until" must never end at "this date has passed". Check titles and descriptions too: they change only when the site is built again.
+4. **Look** at both contact sheets and open the home page, the most important inner page and the last changed page in full size.
+5. **Do** the main task once by hand on a narrow screen.
+6. **Check sources again** for anything that was "not published yet" the last time. It may be available now.
+7. **Fix, then repeat step 1.** For a very small change, such as one corrected word, step 1 and a look at that page are enough.
+8. **Tell the user what changed** since the live version, mark the text they should read themselves, and then ask for permission to publish.
+
 ## 6. Deploy
 
+- The full review above is done for exactly this version.
 - Before the first push: no secrets, no personal paths, no build output, an email address the user agreed to publish.
 - The host uses the same Node version, the project name matches the configuration, and the test address is off.
 - After each deploy, run `scripts/check.mjs https://domain` on the live address. A green build is not a check.

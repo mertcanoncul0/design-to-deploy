@@ -64,6 +64,7 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `references/checks.md` | What must be checked at the end of every stage, and how to report it |
 | `references/turkish.md` | Spelling, dates, numbers and sources for Turkish sites. Written in Turkish and read only when the site is in Turkish |
 | `scripts/check.mjs` | Runs every automatic check and prints one summary |
+| `scripts/when.mjs` | Shows what visitors will read on future dates |
 | `scripts/audit.mjs` | Titles, headings, links, anchors, sharing images, structured data, 404 and redirects |
 | `scripts/layout.mjs` | Every page at four widths: overflow, errors, layout shift, accessibility, large text, scripts off, screenshots |
 | `assets/astro-cloudflare/` | Starter configuration for Astro and Cloudflare Workers |

@@ -6,7 +6,7 @@ Dashboards change. If the screen differs from these steps, ask for a screenshot 
 
 ## Before publishing
 
-- `scripts/check.mjs` passes, and the manual lists up to stage 5 in [checks.md](checks.md) are done.
+- The full review in [checks.md](checks.md) is done for this version, not for an earlier one.
 - The user has approved the content and any personal details.
 - `wrangler.jsonc`, `_headers` and the Node version file are in the repository. See `assets/astro-cloudflare/`.
 - `npx wrangler deploy --dry-run` succeeds. With `npx wrangler dev`, check a normal page, a trailing slash, a missing page and the headers.

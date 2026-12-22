@@ -22,6 +22,7 @@ Update it when something changes, not at the end.
 | After 2 to 3 days | Sitemap status in Search Console |
 | After 1 week | Which pages are indexed |
 | After 4 weeks, then monthly | Queries, clicks and position by page |
+| Before every deploy | The full review in [checks.md](checks.md) |
 | Before data expires | Add the next period, recheck every source, run the tests |
 
 ## Improve from evidence
