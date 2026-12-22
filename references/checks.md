@@ -47,6 +47,7 @@ A change after the last check makes that check out of date. Even a colour or one
 - Go through the main task as a visitor: normal value, empty, zero, very large, wrong format, last available date, the day after it.
 - Values in tests differ from the example on the page, and the expected results were worked out separately.
 - Use the keyboard only: everything can be reached, the focus is visible, the order makes sense, menus and dialogs close with Escape.
+- If visitors keep records on the site, test it full and empty, with every list and calendar opened. See the last section of [app.md](app.md).
 - Every button does what it says. Test copy, share, download, print and calendar files by looking at the result.
 - Each bug found by eye gets an automatic test.
 
@@ -87,7 +88,7 @@ Required before the first deploy and before every later one that touches content
 - After each deploy, run `scripts/live.mjs`, then `scripts/check.mjs https://domain`. A green build is not a check.
 - The main tool was used on the live address with new values.
 - After the first deploy, the user got the domain settings and Search Console steps, and the audit ran again when they were done.
-- http, `www`, a trailing slash and a missing page were tried on the live domain.
+- http, `www`, a trailing slash and a missing page were tried on the live domain. On a domain that had a site before, so was every old address.
 
 ## 7. Maintain
 

@@ -61,6 +61,7 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `references/figma.md` | Working with Figma. Optional |
 | `references/content.md` | Clear writing and checked facts |
 | `references/build.md` | Astro, data, time zones and tests |
+| `references/app.md` | Sites where visitors keep tasks, results or a plan: storage, lists and calendars, daily games, accounts. Optional |
 | `references/seo.md` | Titles, descriptions, sitemap, structured data, speed |
 | `references/deploy.md` | GitHub, Cloudflare, domain and Search Console |
 | `references/maintain.md` | Handoff notes and routine checks |

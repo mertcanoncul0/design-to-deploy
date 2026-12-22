@@ -44,6 +44,8 @@ Agree on this with the user at the start. An information site states what is tru
 - For published statistics, try to rebuild the figure from the official raw series. If your result matches after rounding, a copying error is unlikely.
 - When two sources disagree, or the official one cannot be opened, tell the user exactly which fact is unconfirmed and how they can check it in one step.
 - Tell the user which passages rely on general knowledge, so they know what to read closely. Religious, legal, medical and financial text always belongs here.
+- **Official does not mean free to copy.** Exam papers, maps and reports can forbid copying. Look for the notice on the document itself. Link to the official page, and publish your own counts and explanations.
+- For a calculator based on published results, find the factors with one part of the data and test them with the part you did not use. Say on the page which year the result belongs to.
 - Do not invent quotes, reviews, statistics, authors or experience.
 
 ## Voice

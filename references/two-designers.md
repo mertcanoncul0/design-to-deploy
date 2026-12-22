@@ -6,7 +6,7 @@ It uses the user's other subscriptions and sends the brief to another company. S
 
 ## What we have seen
 
-For a rent calculator with a blog, Astra (GPT-6.3) and Neon (Gemini 4) got the same brief at the same reasoning level. Astra won clearly and the user agreed. If both are available, include Astra. One project is a hint, not a ranking: models change, so judge the pages and not the names.
+For a rent calculator with a blog, Astra (GPT-6.3) and Neon (Gemini 4) got the same brief at the same reasoning level. Astra won clearly and the user agreed. If both are available, include Astra. On a second project, a student site, Astra worked alone and the user kept its first draft, even after seeing a calmer second one made to look "less childish". Two projects are a hint, not a ranking: models change, so judge the pages and not the names.
 
 What made the winner better is worth copying, whoever designs:
 

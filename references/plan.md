@@ -25,6 +25,24 @@ For every date, rate, price or law, write down where it comes from, how often it
 
 If nobody will do the updating, choose a different scope.
 
+## The domain had a site before
+
+Old addresses are the most valuable thing you inherit. Before you plan pages:
+
+1. Ask the user to export the page list from Search Console, with the longest period available.
+2. Keep an old address when the new page does the same job. Redirect the others once, with a 301, to the closest page. Sending everything to the home page helps nobody.
+3. See which old pages brought the clicks. They can be ones you would have left out.
+4. Test the whole list against the host's local runtime, and again on the live domain.
+5. In DNS, remove only the records that point to the old server. Keep mail records and the Search Console verification record.
+
+## Do not invent a schedule
+
+One of our plans gave three sites seven weeks. All three were live on the same day. Weeks copied from how human teams work mean nothing when an agent does the work.
+
+- List the order of the work and what must be finished before the next step. Leave out weeks and months.
+- Name the things that really wait for someone else: a decision, a login, DNS, a company's approval, the day an official figure is published, and the weeks search engines need.
+- Real dates matter: when people start searching, or when applications open. Work back from those.
+
 ## Keep the first version small
 
 Ship the smallest set of pages that is complete and correct. Put the rest in a list for later. If the site has a season, work back from the date people start searching, not from the event itself.

@@ -47,6 +47,7 @@ Avoid the default look: purple gradients, glass cards, a row of three rounded fe
 
 - Motion explains a change or stays out. Honour `prefers-reduced-motion`.
 - Design hover, focus, active, empty, loading and error states. Keep the focus ring visible.
+- Dropdowns, calendars, checkboxes and confirmation windows are part of the design. See [app.md](app.md).
 - A value that updates every second must not be announced every second by a screen reader.
 
 ## Imagery

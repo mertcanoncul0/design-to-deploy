@@ -44,6 +44,8 @@ Read a reference file only when you reach its stage.
 | 6. Deploy | [deploy.md](references/deploy.md) | The full review was done first and the live domain passes the same audit |
 | 7. Maintain | [maintain.md](references/maintain.md) | The next person or agent can continue from the notes |
 
+For a site where visitors keep something, such as tasks, results or a plan, also read [app.md](references/app.md) before stages 2 and 4.
+
 For a site in Turkish, also read [turkish.md](references/turkish.md) before writing any text.
 
 ## Check without being asked
@@ -101,10 +103,11 @@ Repositories start private. Never commit keys, tokens or `.env` files. Do not si
 - **Problems you found are yours to fix.** Do not list weak texts or broken details as "not urgent". Fix them before you report.
 - **"I don't understand this" is about the page, not about the user.** Visitors will not understand it either. Make it simpler or remove it. If a second version is not understood, the idea is wrong: stop explaining it.
 - **Look for the rule behind a complaint.** "Why are you giving advice?" about one page means: remove advice from every page, then write the rule in the project notes.
+- **When they return to the first design, take it.** Do not make a design they already like "more mature". New parts follow the chosen design.
 - **Do not add big features nobody asked for,** such as a dark theme or an account. Offer them in one sentence.
 
 ## Report honestly
 
 End each stage with the short report described in [checks.md](references/checks.md): ready or not, checked, fixed, not checked, needed from the user.
 
-Say what you tested, where, and what you did not test. "Works in headless Chromium at 390 px" is not "works on iPhone". Never promise a ranking, traffic, sitelinks or an indexing date: search engines decide those.
+Say what you tested, where, and what you did not test. "Works in headless Chromium at 390 px" is not "works on iPhone". Never promise a ranking, traffic, sitelinks or an indexing date: search engines decide those. Do not invent a schedule either: see [plan.md](references/plan.md).

@@ -68,13 +68,20 @@ In this order:
 
 Cloudflare may add its own rules to `robots.txt`, for example against AI training robots. `live.mjs` reports this. Search robots stay allowed, but tell the user, because it is their decision (**Security → Bots** or **AI Crawl Control**, depending on the dashboard).
 
+A computer that asked for the domain too early can keep "does not exist" for a while. If it does not open, ask a public DNS server (`dig @1.1.1.1 example.com`) and try a phone on mobile data before you change any setting.
+
 Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
 
 A new version reaches Cloudflare's servers one by one. For about a minute, a new page can ask for a script that the answering server does not have yet. Because of this:
 
 - Do not add a long `Cache-Control` rule for scripts and styles in `_headers`. The rule also applies to the 404 answer, and that visitor's browser would keep the script as missing for a year. The default rule is safe, and unchanged files are not downloaded again.
+- An audit during that minute reports missing scripts that are there a moment later. Run it again before you search for a fault.
 - Wait until every page shows the new version, then open the key pages in a real browser and confirm that counters, calculators and menus work. A status of 200 does not show this.
 - If a 404 was already served with a long cache time, publish the files under a new address, for example with `build.assets` in Astro.
+
+## A warning about P-256 certificates
+
+In December 2026 Cloudflare's dashboard began to mark some certificates as critical. Browsers and Windows stop accepting certificate chains with a P-256 authority key in February and March 2027. Cloudflare says it replaces the certificates **it manages** by 15 January 2027 and that nothing has to be done. Only someone who uploaded their own certificate must replace it. Do not let the user buy one because of the warning. Check the [announcement](https://blog.cloudflare.com/pq-your-domain/) first, since this will change.
 
 ## Search Console, done by the user
 

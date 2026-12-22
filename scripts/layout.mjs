@@ -82,7 +82,8 @@ async function accessibility(page, label, found) {
   if (!axe) return;
   await page.evaluate(axe);
   const { violations } = await page.evaluate(() => {
-    for (const d of document.querySelectorAll("details")) d.open = true;
+    // Menus in the header stay closed: an open one covers the page and gives false touch target errors.
+    for (const d of document.querySelectorAll("details")) if (!d.closest("header, nav")) d.open = true;
     return window.axe.run({ runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
   });
   for (const v of violations) found.push(`${label} ${v.id}, ${v.help}: ${v.nodes.slice(0, 3).map((n) => n.target).join(" | ")}`);
