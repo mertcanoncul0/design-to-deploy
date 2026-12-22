@@ -9,7 +9,7 @@ An agent skill that takes a website from idea to a live address: planning, desig
 ## Install
 
 ```sh
-git clone git@github.com:mertcanoncul0/design-to-deploy.git
+git clone https://github.com/mertcanoncul0/design-to-deploy.git
 cd design-to-deploy
 ./install.sh
 ```
@@ -31,13 +31,33 @@ node scripts/audit.mjs https://example.com --list
 node scripts/layout.mjs http://localhost:4321 / /about
 ```
 
-## Contents
+## How it works
+
+The skill is a set of instructions for an AI agent, not a program or a template. The agent reads `SKILL.md`, works out which stage your site is in, and opens only the guide for that stage. It asks before it publishes anything, changes DNS or spends money.
+
+## Files
 
 | Path | Purpose |
 |---|---|
-| `SKILL.md` | Entry point and stages |
-| `references/` | One guide per stage, plus Figma and Turkish |
-| `scripts/` | Site audit and layout check |
-| `assets/astro-cloudflare/` | Starter configuration |
+| `SKILL.md` | Entry point: stages, checks, and what needs your approval |
+| `references/plan.md` | Which pages to make and which questions they answer |
+| `references/design.md` | A distinctive look: type, colour, layout, motion, images |
+| `references/figma.md` | Working with Figma. Optional |
+| `references/content.md` | Clear writing and checked facts |
+| `references/build.md` | Astro, data, time zones and tests |
+| `references/seo.md` | Titles, descriptions, sitemap, structured data, speed |
+| `references/deploy.md` | GitHub, Cloudflare, domain and Search Console |
+| `references/maintain.md` | Handoff notes and routine checks |
+| `references/turkish.md` | Spelling, dates, numbers and sources for Turkish sites. Written in Turkish and read only when the site is in Turkish |
+| `scripts/audit.mjs` | Checks titles, links, anchors, structured data, 404 and redirects |
+| `scripts/layout.mjs` | Checks overflow and layout shift at four widths and takes screenshots |
+| `assets/astro-cloudflare/` | Starter configuration for Astro and Cloudflare Workers |
+| `install.sh` | Links the skill into Claude Code, Codex and Antigravity |
+
+Sites can be in any language. To support another one in more detail, add a file like `references/turkish.md` and mention it in `SKILL.md`.
 
 The rules come from building and launching [bayramakacgunkaldi.com](https://bayramakacgunkaldi.com).
+
+## License
+
+[MIT](LICENSE)
