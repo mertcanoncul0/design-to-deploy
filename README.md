@@ -1,0 +1,43 @@
+# design-to-deploy
+
+An agent skill that takes a website from idea to a live address: planning, design, content, code, SEO, free hosting and maintenance. Works with Claude Code, Codex and Antigravity.
+
+- **Distinctive design.** Start from Figma, from sites you like, or from scratch. Figma is optional.
+- **Real checks.** Two scripts test links, titles, redirects, structured data and layout.
+- **Free hosting.** GitHub and Cloudflare free plans are enough for most small sites. A custom domain is optional and paid separately.
+
+## Install
+
+```sh
+git clone git@github.com:mertcanoncul0/design-to-deploy.git
+cd design-to-deploy
+./install.sh
+```
+
+This links the folder into `~/.claude/skills`, `~/.codex/skills` and `~/.gemini/config/skills`. Start a new session afterwards. Run `git pull` to update all of them. For another agent, link or copy the folder into its skills directory.
+
+## Use
+
+Describe what you want:
+
+> Build a website for my ceramics studio and put it online.
+
+> Use design-to-deploy to audit the SEO of example.com.
+
+The scripts also work alone. They need Node 22 or later, and `layout.mjs` needs Playwright in the current project.
+
+```sh
+node scripts/audit.mjs https://example.com --list
+node scripts/layout.mjs http://localhost:4321 / /about
+```
+
+## Contents
+
+| Path | Purpose |
+|---|---|
+| `SKILL.md` | Entry point and stages |
+| `references/` | One guide per stage, plus Figma and Turkish |
+| `scripts/` | Site audit and layout check |
+| `assets/astro-cloudflare/` | Starter configuration |
+
+The rules come from building and launching [bayramakacgunkaldi.com](https://bayramakacgunkaldi.com).

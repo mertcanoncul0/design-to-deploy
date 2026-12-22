@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the project name in the Cloudflare dashboard.
+  "name": "example-com",
+  // Set to a recent date when you create the project.
+  "compatibility_date": "2026-12-01",
+  // No domain yet? Set workers_dev to true and remove "routes".
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
