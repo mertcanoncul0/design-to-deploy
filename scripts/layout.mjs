@@ -53,6 +53,31 @@ const overflow = () => {
   const wide = extra > 1 ? [...document.body.querySelectorAll("*")].find((e) => e.getBoundingClientRect().right > limit + 1) : null;
   return { extra, wide: wide && wide.tagName.toLowerCase() + (wide.id ? "#" + wide.id : "") + [...wide.classList].map((c) => "." + c).join("") };
 };
+// A word broken in the middle without a hyphen, such as "Prayer ti|me" in a narrow table column.
+const splitWords = () => {
+  const found = new Set();
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  // Text that only screen readers get sits in a box of about one pixel. Its line breaks do not matter.
+  const hidden = (e) => {
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const c = getComputedStyle(p);
+      if (c.display !== "inline" && c.overflow !== "visible" && (p.clientWidth <= 2 || p.clientHeight <= 2)) return true;
+    }
+    return false;
+  };
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const e = n.parentElement;
+    if (!n.data.trim() || e.closest("script, style, code, pre, svg, [aria-hidden=true]") || !e.checkVisibility?.({ visibilityProperty: true }) || getComputedStyle(e).hyphens === "auto") continue;
+    for (const m of n.data.matchAll(/[\p{L}\p{N}]{2,}/gu)) {
+      range.setStart(n, m.index);
+      range.setEnd(n, m.index + m[0].length);
+      const lines = new Set([...range.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top)));
+      if (lines.size > 1 && !hidden(e)) found.add(m[0]);
+    }
+  }
+  return [...found].slice(0, 6);
+};
 async function accessibility(page, label, found) {
   if (!axe) return;
   await page.evaluate(axe);
@@ -83,6 +108,8 @@ async function visit(path, width) {
     await page.waitForTimeout(400);
     const r = { ...(await page.evaluate(overflow)), shift: await page.evaluate(() => window.__shift) };
     if (r.extra > 1) found.push(`${r.extra} px too wide, first element: ${r.wide}`);
+    const split = await page.evaluate(splitWords);
+    if (split.length) found.push(`words broken in the middle: ${split.join(", ")}`);
     if (r.shift > 0.1) found.push(`layout shift ${r.shift.toFixed(3)}`);
     if (width === 390 || width === 1440)
       (thumbs[width] ??= {})[path] = (await page.screenshot({ type: "jpeg", quality: 70 })).toString("base64");

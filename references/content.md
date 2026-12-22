@@ -17,6 +17,12 @@ Read two sibling pages next to each other. If only the name changes, rewrite the
 
 Length is whatever the question needs. Padding makes a page worse.
 
+## Find the weak pages
+
+Judge every page of the site, not only the ones already known to be weak. A page is weak when it explains the page itself, repeats what the table above it shows, or gives advice such as "check the date first". Replace it with answers to questions people really ask, a small table worked out from the site's own data, the exception, and what happens next year.
+
+Sample text for a tool must fit the tool: count the characters against the input's limit. For legal and money topics, also ask what is missing. A correct page that leaves out a duty or a penalty is still a weak page.
+
 ## Facts
 
 - Use primary sources: the law, the statistics office, the institution itself. A news site is a pointer to a source, not a source.
