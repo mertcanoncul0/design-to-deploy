@@ -82,7 +82,10 @@ if (live && site !== base) errors.push(`sitemap uses ${site}, but the audited si
 const titles = new Map();
 const descriptions = new Map();
 const ids = new Map();
+const h1s = new Map();
 const links = new Map();
+const inbound = new Map();
+const images = new Map();
 const list = [];
 const schema = {};
 const unique = (map, value, page, label) => {
@@ -125,8 +128,22 @@ await pool([...pages], async ([url, expected]) => {
   const headings = [...html.matchAll(/<h([1-6])[\s>][\s\S]*?<\/h\1>/gi)].map((m) => [+m[1], text(m[0])]);
   const h1 = headings.filter(([level]) => level === 1);
   if (h1.length !== 1) errors.push(`${page}: ${h1.length} h1 headings`);
+  if (h1[0]) {
+    if (h1s.has(h1[0][1])) warnings.push(`${page}: same h1 as ${h1s.get(h1[0][1])}`);
+    else h1s.set(h1[0][1], page);
+    // Compared by word beginnings, so that suffixes do not matter.
+    const words = (s) => (s.toLocaleLowerCase(tags(html, "html")[0]?.lang || "en").match(/[\p{L}\p{N}]{3,}/gu) ?? []).map((w) => w.slice(0, 4));
+    const inTitle = new Set(words(title));
+    if (title && !words(h1[0][1]).some((w) => inTitle.has(w))) warnings.push(`${page}: h1 "${h1[0][1]}" shares no word with the title`);
+  }
   const skip = headings.findIndex(([level], i) => i && level - headings[i - 1][0] > 1);
   if (skip > 0) warnings.push(`${page}: heading level skipped at "${headings[skip][1]}"`);
+  const body = html.match(/<main[\s>][\s\S]*?<\/main>/i)?.[0] ?? html;
+  for (const m of body.matchAll(/[\p{L}\p{N}]*<\/(?:a|strong|b|em)>\p{L}{2,}|\p{L}{2,}[.,:;]?<(?:a|strong|b|em)(?=[\s>])[^>]*>[\p{L}\p{N}]+/gu))
+    warnings.push(`${page}: missing space at "${m[0].replace(/<[^>]+>/g, "|")}"`);
+  const icons = tags(html, "link").filter((l) => /icon/i.test(l.rel ?? ""));
+  if (page === "/" && !icons.some((l) => /(^|\s)icon(\s|$)/i.test(l.rel))) warnings.push("/: no favicon");
+  if (page === "/" && !icons.some((l) => /apple-touch-icon/i.test(l.rel))) warnings.push("/: no apple-touch-icon");
   const noAlt = tags(html, "img").filter((i) => !("alt" in i));
   if (noAlt.length) errors.push(`${page}: ${noAlt.length} images without alt`);
 
@@ -162,14 +179,25 @@ await pool([...pages], async ([url, expected]) => {
     const target = u.origin === site ? base + u.pathname + u.search + u.hash : u.href;
     if (!links.has(target)) links.set(target, page);
   }
+  if (meta("og:image")) {
+    const u = new URL(meta("og:image"), url);
+    if (!/^https?:/i.test(meta("og:image"))) errors.push(`${page}: og:image must be a full address`);
+    images.set(u.origin === site ? base + u.pathname + u.search : u.href, page);
+  }
+  for (const a of tags(html, "a")) {
+    if (!a.href || !URL.canParse(a.href, url)) continue;
+    const u = new URL(a.href, url);
+    const to = u.pathname.replace(/(.)\/$/, "$1");
+    if ([site, base].includes(u.origin) && to !== page.replace(/(.)\/$/, "$1")) inbound.set(to, page);
+  }
   list.push([page, title, h1[0]?.[1], description]);
 });
 
 const targets = new Map();
-let external = 0;
+const external = new Map();
 for (const [link, page] of links) {
   const u = new URL(link);
-  if (u.origin !== base) external++;
+  if (u.origin !== base) /^https?:$/.test(u.protocol) && external.set(u.origin + u.pathname + u.search, page);
   else {
     targets.set(base + u.pathname + u.search, page);
     const known = ids.get(u.pathname.replace(/(.)\/$/, "$1"));
@@ -182,6 +210,43 @@ await pool(targets, async ([url, page]) => {
   const r = await get(url, "manual");
   if (r.status >= 300 && r.status < 400) warnings.push(`${page}: links to a redirect, ${where(url)}`);
   else if (r.status !== 200) errors.push(`${page}: broken link ${where(url)} (${r.status || r.reason})`);
+  else if (inbound.has(where(url)) && !pages.has(url) && /text\/html/.test(r.headers.get("content-type") ?? "")) {
+    const robotsMeta = tags(r.body, "meta").find((m) => m.name?.toLowerCase() === "robots")?.content ?? "";
+    if (!/noindex/i.test(robotsMeta + (r.headers.get("x-robots-tag") ?? ""))) warnings.push(`${where(url)}: linked and indexable, but not in the sitemap`);
+  }
+});
+for (const url of pages.keys()) {
+  const page = where(url).replace(/(.)\/$/, "$1");
+  if (page !== "/" && !inbound.has(page)) warnings.push(`${page}: no other page links to it`);
+}
+
+// Sharing images: real files, large enough for a big preview.
+await pool(images, async ([url, page]) => {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    const b = Buffer.from(await r.arrayBuffer());
+    if (!r.ok) return errors.push(`${page}: sharing image returns ${r.status}`);
+    let size;
+    if (b.subarray(1, 4).toString() === "PNG") size = [b.readUInt32BE(16), b.readUInt32BE(20)];
+    else if (b[0] === 0xff && b[1] === 0xd8)
+      for (let i = 2; i + 9 < b.length && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2))
+        if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1])) {
+          size = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+          break;
+        }
+    if (/svg/.test(r.headers.get("content-type") ?? "")) warnings.push(`${page}: sharing image is SVG, most apps do not show it`);
+    if (size && (size[0] < 1200 || size[1] < 600)) warnings.push(`${page}: sharing image is only ${size.join(" x ")}`);
+  } catch (e) {
+    errors.push(`${page}: sharing image could not be read (${e.cause?.code || e.name})`);
+  }
+});
+
+// Many official sites refuse automatic requests, so only clear failures count as broken.
+const unread = [];
+await pool(external, async ([url, page]) => {
+  const r = await get(url);
+  if ([404, 410].includes(r.status) || r.reason === "ENOTFOUND") warnings.push(`${page}: external link looks broken, ${url} (${r.status || r.reason})`);
+  else if (r.status !== 200) unread.push(`${url} (${r.status || r.reason})`);
 });
 
 const missing = await get(base + "/design-to-deploy-missing-page", "manual");
@@ -215,7 +280,8 @@ if (args.includes("--list"))
   for (const [page, title, h1, description] of list.sort((a, b) => a[0].localeCompare(b[0])))
     console.log(`${page}\n  title: ${title}\n  h1:    ${h1}\n  desc:  ${description}\n`);
 console.log(`${base}: ${list.length} of ${pages.size} pages read, ${targets.size} internal addresses checked`);
-console.log(`${external} external links were not checked`);
+console.log(`${external.size} external links tried${unread.length ? `, ${unread.length} could not be read. Open these in a browser:` : ""}`);
+for (const u of unread) console.log("  " + u);
 console.log("Structured data:", Object.entries(schema).map(([k, v]) => `${k} ${v}`).join(", ") || "none");
 for (const [label, items] of [["ERRORS", errors], ["WARNINGS", warnings]]) {
   console.log(`\n${label}: ${items.length}`);

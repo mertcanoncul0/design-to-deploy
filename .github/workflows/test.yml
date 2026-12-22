@@ -20,7 +20,7 @@ jobs:
           rm "$HOME/.codex/skills/design-to-deploy"
           mkdir "$HOME/.codex/skills/design-to-deploy"
           if ./install.sh; then exit 1; fi
-      - run: node --check scripts/audit.mjs && node --check scripts/layout.mjs
+      - run: for f in scripts/*.mjs; do node --check "$f"; done
   windows:
     runs-on: windows-latest
     strategy:
@@ -52,6 +52,7 @@ jobs:
         shell: pwsh
         run: |
           node --check scripts/layout.mjs
+          node --check scripts/check.mjs
           node scripts/audit.mjs
           if ($LASTEXITCODE -ne 2) { throw "audit did not start" }
           exit 0

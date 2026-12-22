@@ -3,7 +3,7 @@
 An agent skill that takes a website from idea to a live address: planning, design, content, code, SEO, free hosting and maintenance. Works with Claude Code, Codex and Antigravity.
 
 - **Distinctive design.** Start from Figma, from sites you like, or from scratch. Figma is optional.
-- **Real checks.** Two scripts test links, titles, redirects, structured data and layout.
+- **Checks itself.** One command tests the build, links, titles, structured data, layout, accessibility, secrets and speed. The agent runs it at every stage without being asked and says what it could not check.
 - **Free hosting.** GitHub and Cloudflare free plans are enough for most small sites. A custom domain is optional and paid separately.
 
 ## Install
@@ -36,11 +36,12 @@ Describe what you want:
 
 > Use design-to-deploy to audit the SEO of example.com.
 
-The scripts also work alone. They need Node 22 or later, and `layout.mjs` needs Playwright in the current project.
+The scripts also work alone. They need Node 22 or later. `check.mjs` and `layout.mjs` also need `playwright` and `axe-core` in the current project.
 
 ```sh
+node scripts/check.mjs http://localhost:4321
 node scripts/audit.mjs https://example.com --list
-node scripts/layout.mjs http://localhost:4321 / /about
+node scripts/layout.mjs http://localhost:4321
 ```
 
 ## How it works
@@ -60,9 +61,11 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `references/seo.md` | Titles, descriptions, sitemap, structured data, speed |
 | `references/deploy.md` | GitHub, Cloudflare, domain and Search Console |
 | `references/maintain.md` | Handoff notes and routine checks |
+| `references/checks.md` | What must be checked at the end of every stage, and how to report it |
 | `references/turkish.md` | Spelling, dates, numbers and sources for Turkish sites. Written in Turkish and read only when the site is in Turkish |
-| `scripts/audit.mjs` | Checks titles, links, anchors, structured data, 404 and redirects |
-| `scripts/layout.mjs` | Checks overflow and layout shift at four widths and takes screenshots |
+| `scripts/check.mjs` | Runs every automatic check and prints one summary |
+| `scripts/audit.mjs` | Titles, headings, links, anchors, sharing images, structured data, 404 and redirects |
+| `scripts/layout.mjs` | Every page at four widths: overflow, errors, layout shift, accessibility, large text, scripts off, screenshots |
 | `assets/astro-cloudflare/` | Starter configuration for Astro and Cloudflare Workers |
 | `install.sh`, `install.ps1` | Link the skill into Claude Code, Codex and Antigravity |
 

@@ -22,6 +22,7 @@ Good SEO here means: the page answers the search, search engines can read it, an
 - Missing pages return a real 404 status.
 - One address per page: http, `www`, trailing slash and `.html` variants all lead to it.
 - Every page is reachable through ordinary links. A footer index by topic helps visitors and crawlers.
+- The site has a favicon (`.ico` and SVG) and an `apple-touch-icon` of 180 px. Search results show the favicon.
 - Search result pages, previews and test addresses are not indexed.
 
 ## Structured data

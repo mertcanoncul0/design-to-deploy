@@ -6,7 +6,7 @@ Dashboards change. If the screen differs from these steps, ask for a screenshot 
 
 ## Before publishing
 
-- Production build, tests and audit pass.
+- `scripts/check.mjs` passes, and the manual lists up to stage 5 in [checks.md](checks.md) are done.
 - The user has approved the content and any personal details.
 - `wrangler.jsonc`, `_headers` and the Node version file are in the repository. See `assets/astro-cloudflare/`.
 - `npx wrangler deploy --dry-run` succeeds. With `npx wrangler dev`, check a normal page, a trailing slash, a missing page and the headers.
@@ -44,7 +44,7 @@ Turning off `workers_dev` matters. The test address contains the account's own s
 
 ## Verify the live site
 
-Run `scripts/audit.mjs https://domain` and `scripts/layout.mjs`, then Lighthouse. Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
+Run `scripts/check.mjs https://domain`. Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
 
 ## Search Console, done by the user
 

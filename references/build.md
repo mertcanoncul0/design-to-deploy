@@ -33,7 +33,7 @@ Whatever the browser recalculates on load, calculate the same way at build time.
 1. **Unit tests** for rules: dates, calculations, edge cases.
 2. **Type check and production build.**
 3. **Browser test** on the production build: main flows, downloads, search, menu, keyboard.
-4. **Layout** at 320, 390, 768 and 1440 px with `scripts/layout.mjs`, and once with enlarged text.
+4. **Everything together** with `scripts/check.mjs`: layout at four widths, accessibility, enlarged text, scripts off, links, speed.
 5. **Your own eyes** on the screenshots.
 
 When you fix something the tests missed, add a check for it.
@@ -47,6 +47,5 @@ Commit in small, working steps with messages that say what changed for the visit
 ## Small traps
 
 - Astro can drop the space after an inline tag when the text continues on the next line. Write `{" "}` there, and search the built HTML for a closing `</a>` or `</strong>` followed directly by a letter.
-- Run axe-core on every built page in both light and dark themes. Add it to the browser test, not to a one-off check.
 - Georgia is missing on many Android phones. Gelasio has the same letter widths, so `local("Georgia Bold")` followed by a self-hosted Gelasio file keeps the layout steady and costs nothing where Georgia exists.
 - Checklists and theme choices may be kept in the visitor's own browser. Say so on the privacy page and offer a way to clear them.

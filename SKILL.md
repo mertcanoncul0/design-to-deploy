@@ -29,7 +29,7 @@ If Figma is not connected, or fails, continue with one of the other two. Never b
 
 Read a reference file only when you reach its stage.
 
-| Stage | Read | Done when |
+| Stage | Read | Done when its checks pass and |
 |---|---|---|
 | 1. Plan | [plan.md](references/plan.md) | Every page answers one real question and has one URL |
 | 2. Design | [design.md](references/design.md) | The user has seen it in a browser and agreed on the direction |
@@ -41,22 +41,26 @@ Read a reference file only when you reach its stage.
 
 For a site in Turkish, also read [turkish.md](references/turkish.md) before writing any text.
 
-## Checks you can run
+## Check without being asked
 
-`<skill>` is the folder that contains this file. Run the commands from the website's project folder.
+The user should never have to say "did you check the SEO?" or "look at the design again". A stage is finished only when its list in [checks.md](references/checks.md) is done, the problems are fixed and the checks have run again. Read that file at the start of the project and return to it at the end of every stage and after every later change.
+
+`<skill>` is the folder that contains this file. Run the command from the website's project folder, with the production preview running:
 
 ```sh
-# Pages, titles, descriptions, headings, links, anchors, structured data, 404.
-# With an https address it also checks redirects, www and old TLS versions.
-node <skill>/scripts/audit.mjs https://example.com
-node <skill>/scripts/audit.mjs http://localhost:4321
-
-# Overflow, browser errors and layout shift at several widths, plus screenshots.
-# Needs Playwright in the project.
-node <skill>/scripts/layout.mjs http://localhost:4321 / /about
+node <skill>/scripts/check.mjs http://localhost:4321
+node <skill>/scripts/check.mjs https://example.com
 ```
 
-A script finds what can be counted. It cannot tell you that a page looks unbalanced or that a sentence says nothing. Open the screenshots and read the text.
+It runs the build, types, tests, package vulnerabilities, a search for secrets, the SEO and link audit, every page at four widths with accessibility, large text and scripts off, and Lighthouse. It needs `playwright` and `axe-core` as development dependencies. Results:
+
+- **FAILED**: fix it and run again.
+- **REVIEW**: read it, then fix it or tell the user why it is acceptable.
+- **NOT RUN**: this check did not pass. Make it run, or report it as not checked.
+
+Use `scripts/audit.mjs` and `scripts/layout.mjs` alone for a quick look while working.
+
+A command finds what can be counted. It cannot tell you that a page looks unbalanced or that a sentence says nothing. Open `sheet-390.jpg` and `sheet-1440.jpg`, read the list of titles and descriptions, and do the manual list.
 
 ## Ask before you act
 
@@ -71,5 +75,7 @@ Get a clear yes before you:
 Repositories start private. Never commit keys, tokens or `.env` files. Do not sign in for the user or ask for a password: tell them where to click.
 
 ## Report honestly
+
+End each stage with the short report described in [checks.md](references/checks.md): ready or not, checked, fixed, not checked, needed from the user.
 
 Say what you tested, where, and what you did not test. "Works in headless Chromium at 390 px" is not "works on iPhone". Never promise a ranking, traffic, sitelinks or an indexing date: search engines decide those.

@@ -18,7 +18,7 @@ Update it when something changes, not at the end.
 
 | When | What |
 |---|---|
-| After each deploy | Open the site, run the audit |
+| After each deploy | Open the site, run `scripts/check.mjs https://domain` |
 | After 2 to 3 days | Sitemap status in Search Console |
 | After 1 week | Which pages are indexed |
 | After 4 weeks, then monthly | Queries, clicks and position by page |
