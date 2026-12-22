@@ -3,6 +3,7 @@
 An agent skill that takes a website from idea to a live address: planning, design, content, code, SEO, free hosting and maintenance. Works with Claude Code, Codex and Antigravity.
 
 - **Distinctive design.** Start from Figma, from sites you like, or from scratch. Figma is optional.
+- **Two designers, one winner.** If you have more than one AI agent, two models can design the same brief and you pick.
 - **Checks itself.** One command tests the build, links, titles, structured data, layout, accessibility, secrets and speed. The agent runs it at every stage without being asked and says what it could not check.
 - **Free hosting.** GitHub and Cloudflare free plans are enough for most small sites. A custom domain is optional and paid separately.
 
@@ -42,6 +43,7 @@ The scripts also work alone. They need Node 22 or later. `check.mjs` and `layout
 node scripts/check.mjs http://localhost:4321
 node scripts/audit.mjs https://example.com --list
 node scripts/layout.mjs http://localhost:4321
+node scripts/live.mjs https://example.com http://localhost:4321
 ```
 
 ## How it works
@@ -55,6 +57,7 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `SKILL.md` | Entry point: stages, checks, and what needs your approval |
 | `references/plan.md` | Which pages to make and which questions they answer |
 | `references/design.md` | A distinctive look: type, colour, layout, motion, images |
+| `references/two-designers.md` | Giving two AI models the same design brief and choosing the better result. Optional |
 | `references/figma.md` | Working with Figma. Optional |
 | `references/content.md` | Clear writing and checked facts |
 | `references/build.md` | Astro, data, time zones and tests |
@@ -65,6 +68,7 @@ The skill is a set of instructions for an AI agent, not a program or a template.
 | `references/turkish.md` | Spelling, dates, numbers and sources for Turkish sites. Written in Turkish and read only when the site is in Turkish |
 | `scripts/check.mjs` | Runs every automatic check and prints one summary |
 | `scripts/when.mjs` | Shows what visitors will read on future dates |
+| `scripts/live.mjs` | Waits for a new version to go live and compares every page with the local one |
 | `scripts/audit.mjs` | Titles, headings, links, anchors, sharing images, structured data, 404 and redirects |
 | `scripts/layout.mjs` | Every page at four widths: overflow, errors, layout shift, accessibility, large text, scripts off, screenshots |
 | `assets/astro-cloudflare/` | Starter configuration for Astro and Cloudflare Workers |

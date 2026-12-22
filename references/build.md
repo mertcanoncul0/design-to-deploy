@@ -36,6 +36,8 @@ Whatever the browser recalculates on load, calculate the same way at build time.
 4. **Everything together** with `scripts/check.mjs`: layout at four widths, accessibility, enlarged text, scripts off, links, speed.
 5. **Your own eyes** on the screenshots.
 
+Test a calculator with values that are **not** the example on the page, and work out the expected results yourself first. Typing the amount that is already there proves nothing. Change every control at least once: amount, period, own rate, wrong input.
+
 When you fix something the tests missed, add a check for it.
 
 Chromium is not Safari. Say so, and ask the user to open the site on their own phone.

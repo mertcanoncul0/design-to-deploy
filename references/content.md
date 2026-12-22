@@ -19,13 +19,27 @@ Length is whatever the question needs. Padding makes a page worse.
 
 ## Find the weak pages
 
-Judge every page of the site, not only the ones already known to be weak. A page is weak when it explains the page itself, repeats what the table above it shows, or gives advice such as "check the date first". Replace it with answers to questions people really ask, a small table worked out from the site's own data, the exception, and what happens next year.
+Judge every page of the site, not only the ones already known to be weak. A page is weak when it explains the page itself, repeats what the table above it shows, or gives advice such as "check the date first". Replace it with answers to questions people really ask, a small table of plain facts, the exception, and what happens next year. Fix weak pages when you find them. They are never "for later".
 
 Sample text for a tool must fit the tool: count the characters against the input's limit. For legal and money topics, also ask what is missing. A correct page that leaves out a duty or a penalty is still a weak page.
+
+## Information, not advice
+
+Agree on this with the user at the start. An information site states what is true: the date, the length, the rule, the exception. It does not plan the visitor's life.
+
+- Write "Friday 12 March is not a public holiday". Do not write "take Friday off and rest for nine days".
+- Remove tips such as "set your alarm", "go early" or "take water with you".
+- Do not add up things the visitor did not ask for. A total made from several separate cases, such as "5 days of leave give 26 days off", confuses people even when it is correct.
+- A tool may calculate what the visitor enters. A guide, such as "how to move out", may give steps, because that is what its title promises.
+- After finding advice on one page, search all pages, titles and descriptions for it.
+
+**Plain enough?** Read the sentence as someone who has never thought about the subject. If it needs a second sentence to explain the first one, write the second one instead.
 
 ## Facts
 
 - Use primary sources: the law, the statistics office, the institution itself. A news site is a pointer to a source, not a source.
+- For laws, read the current consolidated text. Copies on the web and even official archives may show an older version of the same article, so compare the article with a second copy and look for the date of the last change.
+- If an official page does not open for you, ask the user to open it and paste the text. Then compare every figure on the site with it, not only the main one.
 - Check a calculated date or figure in two ways. For example, recalculate it and compare it with a published list.
 - For published statistics, try to rebuild the figure from the official raw series. If your result matches after rounding, a copying error is unlikely.
 - When two sources disagree, or the official one cannot be opened, tell the user exactly which fact is unconfirmed and how they can check it in one step.

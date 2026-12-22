@@ -22,6 +22,8 @@ A change after the last check makes that check out of date. Even a colour or one
 ## 2. Design
 
 - The name could not be swapped for another subject's. If it could, the idea is too general.
+- The user was asked how rich the site should be and which colours they like, before the first draft.
+- The main tool is on the first phone screen. All pictures look drawn by one hand.
 - Real text and numbers are in place, including the longest title and the largest amount.
 - 320, 390, 768 and 1440 px were looked at. No holes beside short columns, no lonely words, no heading touching a picture, no doubled lines, no label wrapping in a button.
 - Every state exists: empty, wrong input, loading, nothing found, success.
@@ -34,6 +36,8 @@ A change after the last check makes that check out of date. Even a colour or one
 - Every number, date and rule was compared with its source again, after the text was finished. Examples were recalculated.
 - Say which source could not be opened and which text needs an expert.
 - Titles, buttons, error messages and alt texts use the same voice as the pages.
+- No advice or planning on an information page. No total or comparison that needs explaining.
+- For legal and money topics: is a duty, a deadline or a penalty missing?
 - No sentence that would fit any website. No invented people, reviews or experience.
 - The about page says who is behind the site and how to report a mistake. The privacy page matches what the code really stores and sends.
 
@@ -41,6 +45,7 @@ A change after the last check makes that check out of date. Even a colour or one
 
 - `scripts/check.mjs` passes.
 - Go through the main task as a visitor: normal value, empty, zero, very large, wrong format, last available date, the day after it.
+- Values in tests differ from the example on the page, and the expected results were worked out separately.
 - Use the keyboard only: everything can be reached, the focus is visible, the order makes sense, menus and dialogs close with Escape.
 - Every button does what it says. Test copy, share, download, print and calendar files by looking at the result.
 - Each bug found by eye gets an automatic test.
@@ -64,6 +69,9 @@ Required before the first deploy and before every later one that touches content
    - two ways of addressing the reader on one site
    - facts, names and numbers that differ between pages
    - instructions about how to use the page where the visitor wanted an answer
+   - advice and plans where the visitor wanted a fact
+
+   Fix what you find now, on every page that has it. Do not hand the user a list of weak pages.
 3. **Move the clock.** Run `scripts/when.mjs` for tomorrow, the day after each important date, the last day of the data and the first day of the next year. A page that answers "how long until" must never end at "this date has passed". Check titles and descriptions too: they change only when the site is built again.
 4. **Look** at both contact sheets and open the home page, the most important inner page and the last changed page in full size.
 5. **Do** the main task once by hand on a narrow screen.
@@ -76,14 +84,16 @@ Required before the first deploy and before every later one that touches content
 - The full review above is done for exactly this version.
 - Before the first push: no secrets, no personal paths, no build output, an email address the user agreed to publish.
 - The host uses the same Node version, the project name matches the configuration, and the test address is off.
-- After each deploy, run `scripts/check.mjs https://domain` on the live address. A green build is not a check.
+- After each deploy, run `scripts/live.mjs`, then `scripts/check.mjs https://domain`. A green build is not a check.
+- The main tool was used on the live address with new values.
+- After the first deploy, the user got the domain settings and Search Console steps, and the audit ran again when they were done.
 - http, `www`, a trailing slash and a missing page were tried on the live domain.
-- Unsure whether the newest version is live? Look for a sentence that only the new version contains.
 
 ## 7. Maintain
 
 - The handoff note matches what is live now.
-- Dates on which data expires are written down, with the steps for that day.
+- Dates on which data expires are written down, with the steps for that day, and the user was told the next date.
+- What the user rejected is written down with the reason, so that nobody brings it back.
 
 ## Report
 

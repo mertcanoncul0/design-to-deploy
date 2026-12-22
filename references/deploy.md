@@ -22,6 +22,10 @@ Use `gh repo create <name> --private` after the user agrees, and push over SSH i
 3. **Protect with Cloudflare Access stays off.** It puts a login in front of the public site.
 4. **Deploy.**
 
+If the repository is not in the list, the user must give Cloudflare's GitHub app access to it. Give all steps in one message with the exact values to type, and ask for one word when the build says "Success".
+
+From now on **every push to `main` publishes the site.** Treat a push like publishing: full review first, then a clear yes from the user for this version. If a tool blocks the push, do not work around it. Tell the user what is waiting and ask.
+
 ## Address
 
 **With a domain.** Its DNS must be on Cloudflare. The registrar can stay where it is: only the nameservers matter. Set this in `wrangler.jsonc` so it survives every deploy:
@@ -36,6 +40,18 @@ Turning off `workers_dev` matters. The test address contains the account's own s
 
 **Without a domain.** Keep `workers_dev` on, remove `routes`, use the `workers.dev` address as the site address everywhere, and delete its noindex rule from `_headers`.
 
+## Right after the first deploy
+
+These findings are normal on a new domain. They are not build errors, and only the settings below fix them:
+
+| What the audit says | Setting |
+|---|---|
+| http does not redirect to https | Always Use HTTPS |
+| TLS 1.0 or 1.1 is still accepted | Minimum TLS Version |
+| www does not lead to the main address (ENOTFOUND) | DNS record and redirect rule |
+
+Send the user the settings and the Search Console steps together, in this order, for this domain. When they say it is done, run the audit again. Do not take "done" as the result.
+
 ## Settings on the domain
 
 1. **SSL/TLS → Edge Certificates → Always Use HTTPS**: on. Without it, http serves a second copy.
@@ -44,7 +60,15 @@ Turning off `workers_dev` matters. The test address contains the account's own s
 
 ## Verify the live site
 
-Run `scripts/check.mjs https://domain`. Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
+In this order:
+
+1. `scripts/live.mjs https://domain http://localhost:4321` waits until every page shows the new version and compares the text of all pages.
+2. `scripts/check.mjs https://domain`.
+3. Use the main tool in a real browser on the live address, with new values.
+
+Cloudflare may add its own rules to `robots.txt`, for example against AI training robots. `live.mjs` reports this. Search robots stay allowed, but tell the user, because it is their decision (**Security → Bots** or **AI Crawl Control**, depending on the dashboard).
+
+Confirm that the old test address no longer answers. A successful build message does not prove that the domain works, so open it.
 
 A new version reaches Cloudflare's servers one by one. For about a minute, a new page can ask for a script that the answering server does not have yet. Because of this:
 

@@ -21,6 +21,16 @@ Ek, son sesin okunuşuna uyar ve özel adlardan kesmeyle ayrılır: 23 Nisan’a
 - Yaygın yazım farkını metinde doğal biçimde geçir. Örneğin "arife" ve "arefe". Ayrı sayfa açma.
 - "Hemen keşfedin", "sizler için derledik" gibi boş cümleler yazma.
 
+## Öğüt ve plan ara
+
+Bilgi sayfalarında öğüt kalmasın. Metinleri, başlıkları ve açıklamaları tara, çıkan her satırı oku:
+
+```sh
+grep -rnE "(malı|meli)(yım|yim|sın|sin)|izin al|unutma|kontrol et|tercih et|erken git|dinlen" src
+```
+
+"Hangi gün izin almalıyım?" yerine "12 Mart Cuma tatil mi?" diye sor ve "Değil." diye cevap ver.
+
 ## Kaynaklar
 
 Yasa için mevzuat.gov.tr ve Resmî Gazete, istatistik için TÜİK, dinî günler için Diyanet. Bazı kamu siteleri otomatik istekleri engeller. Açılmazsa bunu söyle ve kullanıcıya kontrol edeceği satırı tam olarak ver.
